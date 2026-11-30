@@ -4984,3 +4984,13 @@ footer#iletisim {
   .ft-social a { transition: none; }
   .ft-social a:hover { transform: none; }
 }
+
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+#iletisim {
+  scroll-margin-top: 90px;
+}
