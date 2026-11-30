@@ -542,23 +542,53 @@
   </section>
 
 <!-- FOOTER -->
+<!-- FOOTER  (index.html'de mevcut <footer id="iletisim"> ... </footer> bloğunun tamamının yerine) -->
 <footer id="iletisim">
-  <div class="footer-brand">
-    <img src="ala-logo.png" alt="A’lâ Profiterol & Coffee logosu">
-    <span>A’lâ Profiterol<small>& COFFEE</small></span>
+  <div class="ft-card">
+
+    <div class="ft-top">
+
+      <!-- Marka -->
+      <div class="ft-brand">
+        <span class="ft-logo"><img src="ala-logo.png" alt="A’lâ Profiterol & Coffee logosu"></span>
+        <div class="ft-brand-text">
+          <strong>A’lâ Profiterol</strong>
+          <span>&amp; COFFEE</span>
+          <em>Her lokmada mutluluk ♡</em>
+        </div>
+      </div>
+
+      <!-- İletişim bilgileri -->
+      <ul class="ft-contact">
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 1 1 13 0c0 4.8-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg>
+          <span>Adres</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l1.5 4-2 1.2a11 11 0 0 0 5.3 5.3L15 12.5l4 1.5v4a2 2 0 0 1-2 2A14 14 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+          <span>Telefon</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+          <span>Çalışma saatleri</span>
+        </li>
+      </ul>
+
+      <!-- Sosyal medya -->
+      <div class="ft-social">
+        <p>Bizi takip edin</p>
+        <a href="https://www.instagram.com/alaprofiterolcoffee/" target="_blank" rel="noopener noreferrer" aria-label="A’lâ Profiterol & Coffee Instagram sayfası">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor" stroke="none"/></svg>
+          <span>Instagram</span>
+        </a>
+      </div>
+
+    </div>
+
+    <p class="ft-copy">© <span id="year"></span> A’lâ Profiterol &amp; Coffee. Tüm hakları saklıdır.</p>
+
   </div>
-
-  <p>Her lokmada mutluluk ♡</p>
-
-  <div class="footer-info">
-    <span>📍 Adres<br><b>İşletme adresi eklenecek</b></span>
-    <span>◷ Çalışma saatleri<br><b>Güncel saatler eklenecek</b></span>
-    <a href="https://www.instagram.com/alaprofiterolcoffee/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
-  </div>
-
-  <small class="copyright">© <span id="year"></span> A’lâ Profiterol & Coffee. Tüm hakları saklıdır.</small>
 </footer>
-
 <script src="script.js"></script>
 <script src="hero-scroll.js"></script>
 
