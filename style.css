@@ -5001,22 +5001,15 @@ html {
 
 
 
-
-
-
-
-/* İLETİŞİM: Tıklayınca yalnızca iletişim alanı görünsün */
+/* İletişim alanı - kompakt görünüm */
 #iletisim {
-    min-height: 100vh;
-    min-height: 100svh;
-    scroll-margin-top: 0;
-    display: grid;
-    align-content: center;
-    padding-top: 110px;
-    padding-bottom: 35px;
+    min-height: auto !important;
+    height: auto;
+    padding: 35px clamp(20px, 7vw, 110px) 20px;
+    scroll-margin-top: 90px;
 }
 
-/* İletişim içeriğini ekranda ortala */
+/* Footer içeriği */
 #iletisim .footer-brand,
 #iletisim .footer-info {
     align-self: center;
