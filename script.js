@@ -383,4 +383,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
     updateDots(0);
 });
+document.querySelectorAll('a[href="#iletisim"]').forEach(link => {
+  link.addEventListener("click", function (e) {
+    e.preventDefault();
 
+    const footer = document.getElementById("iletisim");
+
+    if (footer) {
+      footer.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
+    }
+  });
+});
