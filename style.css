@@ -4917,18 +4917,80 @@ footer#iletisim {
 .ft-brand-text span { font: 600 clamp(11px, .95vw, 13px) "DM Sans", sans-serif; letter-spacing: .28em; color: #e4c5a4; }
 .ft-brand-text em { margin-top: 4px; font: italic 400 clamp(13px, 1.05vw, 15px) "Playfair Display", Georgia, serif; color: #e4c5a4; }
 
-/* Footer alanı */
-#iletisim {
-    width: 100%;
-    margin: 80px 0 0;
-    padding: 0;
+/* ---------- İletişim ---------- */
+.ft-contact {
+  list-style: none; margin: 0;
+  padding: 4px clamp(18px, 2.4vw, 44px);
+  display: flex; flex-direction: column; gap: clamp(14px, 1.5vw, 20px);
+  border-left: 1px solid rgba(228, 197, 164, .28);
+  border-right: 1px solid rgba(228, 197, 164, .28);
+}
+.ft-contact li { display: flex; align-items: center; gap: 14px; color: #fbead4; }
+.ft-contact svg {
+  flex: 0 0 22px; width: 22px; height: 22px;
+  fill: none; stroke: #e4c5a4; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round;
+}
+.ft-contact span { font: 600 clamp(15px, 1.3vw, 18px) "DM Sans", sans-serif; }
+
+/* ---------- Sosyal medya ---------- */
+.ft-social { display: flex; flex-direction: column; align-items: center; gap: 12px; padding-left: clamp(16px, 2vw, 32px); text-align: center; }
+.ft-social p { margin: 0; font: 600 clamp(18px, 1.6vw, 23px) "Playfair Display", Georgia, serif; color: #fbead4; }
+.ft-social a {
+  display: inline-flex; align-items: center; gap: 12px;
+  color: #e4c5a4;
+  font: 400 clamp(15px, 1.25vw, 17px) "DM Sans", sans-serif;
+  transition: transform .25s, color .25s;
+}
+.ft-social a:hover { transform: translateY(-2px); color: #fff0dc; }
+.ft-social svg {
+  width: clamp(30px, 2.6vw, 38px); height: clamp(30px, 2.6vw, 38px);
+  padding: 4px;
+  fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round;
 }
 
-/* Footer kartı */
-#iletisim .ft-card {
-    width: 100%;
-    max-width: none;
-    margin: 0;
-    border-radius: 0;
-    box-sizing: border-box;
+/* ---------- Telif ---------- */
+.ft-copy {
+  margin: clamp(18px, 2vw, 28px) 0 0;
+  padding-top: clamp(14px, 1.4vw, 20px);
+  border-top: 1px solid rgba(228, 197, 164, .22);
+  text-align: center;
+  color: #d7b894;
+  font: 400 clamp(12px, 1vw, 14px) "DM Sans", sans-serif;
+}
+
+/* ---------- Tablet ---------- */
+@media (max-width: 900px) {
+  .ft-top { grid-template-columns: 1fr 1fr; row-gap: 22px; }
+  .ft-brand { grid-column: 1 / -1; padding-right: 0; }
+  .ft-contact { border-left: 0; padding-left: 0; }
+  .ft-social { padding-left: 0; }
+}
+
+/* ---------- Mobil ---------- */
+@media (max-width: 600px) {
+  .ft-top { display: flex; flex-direction: column; align-items: stretch; gap: 20px; }
+  .ft-brand { justify-content: center; }
+  .ft-contact {
+    align-items: flex-start;
+    padding: 18px 0;
+    border-left: 0; border-right: 0;
+    border-top: 1px solid rgba(228, 197, 164, .25);
+    border-bottom: 1px solid rgba(228, 197, 164, .25);
+    margin: 0 auto; width: 100%; padding-left: 14%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ft-social a { transition: none; }
+  .ft-social a:hover { transform: none; }
+}
+
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+#iletisim {
+  scroll-margin-top: 90px;
 }
