@@ -4994,3 +4994,30 @@ html {
 #iletisim {
   scroll-margin-top: 90px;
 }
+
+
+
+
+
+
+
+
+
+
+
+/* İLETİŞİM: Tıklayınca yalnızca iletişim alanı görünsün */
+#iletisim {
+    min-height: 100vh;
+    min-height: 100svh;
+    scroll-margin-top: 0;
+    display: grid;
+    align-content: center;
+    padding-top: 110px;
+    padding-bottom: 35px;
+}
+
+/* İletişim içeriğini ekranda ortala */
+#iletisim .footer-brand,
+#iletisim .footer-info {
+    align-self: center;
+}
