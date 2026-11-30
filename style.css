@@ -4999,18 +4999,19 @@ html {
 
 
 
-
-
-/* İletişim alanı - kompakt görünüm */
+/* Footer - kutu görünümünü kaldır */
 #iletisim {
-    min-height: auto !important;
-    height: auto;
-    padding: 35px clamp(20px, 7vw, 110px) 20px;
-    scroll-margin-top: 90px;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    border-radius: 0;
+    box-shadow: none;
+    background: #351307;
+    min-height: auto;
+    padding: 34px clamp(20px, 7vw, 110px) 20px;
 }
 
-/* Footer içeriği */
-#iletisim .footer-brand,
-#iletisim .footer-info {
-    align-self: center;
+/* Footer üst ve alt boşluklarını düzenle */
+#iletisim .copyright {
+    margin-top: 10px;
 }
