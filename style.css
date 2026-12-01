@@ -5326,3 +5326,10 @@ footer#iletisim {
 #siparis .sip-text strong { color: #3a180c; }
 #siparis .sip-text small  { color: #7a4a30; opacity: 1; }
 #siparis .sip-text small i { color: var(--brand); font-size: 1.25em; }
+/* Logoları kendi renkleriyle göster */
+#siparis .sip-mark img {
+  filter: none !important;
+  opacity: 1 !important;
+  mix-blend-mode: normal !important;
+  background: none !important;
+}
