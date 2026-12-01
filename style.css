@@ -5140,7 +5140,6 @@ footer#iletisim {
   .ft-social a:hover { transform: none; }
 }
 
-
 /* =========================================================
    FOOTER – yeni tasarım
    style.css dosyasının EN SONUNA ekleyin.
@@ -5149,17 +5148,15 @@ footer#iletisim {
 
 /* Eski footer grid kurallarını (footer{display:grid...}) ezer.
    Footer: sayfanın en altında tam genişlikte koyu zemin.
-   "İletişim"e tıklanınca ekranı tamamen kaplar (üstte başka bölüm görünmez). */
+   Yükseklik --ft-h ile ayarlanır: büyüt = "İletişim"e tıklayınca daha çok footer görünür,
+   küçült = footer daha kompakt olur. */
 footer#iletisim {
+  --ft-h: 58vh;
   display: flex;
   flex-direction: column;
-  min-height: 100vh;
-  min-height: 100svh;
+  min-height: var(--ft-h);
   margin: 0;
-  /* üstte sabit menü için boşluk (menü yüksekliği ~95px) */
-  padding: 120px clamp(18px, 4vw, 72px) clamp(16px, 1.8vw, 24px);
-  /* html{scroll-padding-top:95px} etkisini sıfırlar → footer ekranın en üstüne oturur */
-  scroll-margin-top: -95px;
+  padding: clamp(36px, 4vw, 56px) clamp(18px, 4vw, 72px) clamp(16px, 1.8vw, 24px);
   background:
     radial-gradient(ellipse at 12% 0%, rgba(255, 190, 120, .07), transparent 50%),
     linear-gradient(180deg, #2f1108, #260d05);
@@ -5167,6 +5164,7 @@ footer#iletisim {
   color: #f6e3cb;
   text-align: left;
 }
+@supports (height: 1svh) { footer#iletisim { --ft-h: 58svh; } }
 
 /* İçerik hizası için sınırlayıcı (görünür kutu yok) */
 .ft-card {
