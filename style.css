@@ -5015,3 +5015,127 @@ html {
 #iletisim .copyright {
     margin-top: 10px;
 }
+/* =========================================================
+   FOOTER – yeni tasarım
+   style.css dosyasının EN SONUNA ekleyin.
+   Yalnızca #iletisim (footer) bölümünü etkiler.
+   ========================================================= */
+
+/* Eski footer grid kurallarını (footer{display:grid...}) ezer.
+   Footer artık kutu değil: sayfanın en altında tam genişlikte koyu zemin. */
+footer#iletisim {
+  display: block;
+  margin: 0;
+  padding: clamp(26px, 2.8vw, 40px) clamp(18px, 4vw, 72px) clamp(16px, 1.8vw, 24px);
+  background:
+    radial-gradient(ellipse at 12% 0%, rgba(255, 190, 120, .07), transparent 50%),
+    linear-gradient(180deg, #2f1108, #260d05);
+  border-top: 1px solid rgba(228, 197, 164, .14);
+  color: #f6e3cb;
+  text-align: left;
+}
+
+/* İçerik hizası için sınırlayıcı (görünür kutu yok) */
+.ft-card {
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 0;
+  background: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.ft-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr) minmax(0, .9fr);
+  align-items: center;
+  gap: 0;
+}
+
+/* ---------- Marka ---------- */
+.ft-brand { display: flex; align-items: center; gap: clamp(14px, 1.6vw, 22px); padding-right: clamp(16px, 2vw, 32px); }
+
+.ft-logo {
+  display: grid; place-items: center;
+  flex: 0 0 clamp(60px, 5.4vw, 76px);
+  width: clamp(60px, 5.4vw, 76px);
+  height: clamp(60px, 5.4vw, 76px);
+  border-radius: 22px;
+  background: rgba(255, 235, 210, .07);
+  border: 1px solid rgba(228, 197, 164, .18);
+  overflow: hidden;
+}
+.ft-logo img { width: 86%; height: 86%; object-fit: contain; border-radius: 50%; }
+
+.ft-brand-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.ft-brand-text strong { font: 600 clamp(22px, 2vw, 29px)/1.15 "Playfair Display", Georgia, serif; color: #fbead4; }
+.ft-brand-text span { font: 600 clamp(11px, .95vw, 13px) "DM Sans", sans-serif; letter-spacing: .28em; color: #e4c5a4; }
+.ft-brand-text em { margin-top: 4px; font: italic 400 clamp(13px, 1.05vw, 15px) "Playfair Display", Georgia, serif; color: #e4c5a4; }
+
+/* ---------- İletişim ---------- */
+.ft-contact {
+  list-style: none; margin: 0;
+  padding: 4px clamp(18px, 2.4vw, 44px);
+  display: flex; flex-direction: column; gap: clamp(14px, 1.5vw, 20px);
+  border-left: 1px solid rgba(228, 197, 164, .28);
+  border-right: 1px solid rgba(228, 197, 164, .28);
+}
+.ft-contact li { display: flex; align-items: center; gap: 14px; color: #fbead4; }
+.ft-contact svg {
+  flex: 0 0 22px; width: 22px; height: 22px;
+  fill: none; stroke: #e4c5a4; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round;
+}
+.ft-contact span { font: 600 clamp(15px, 1.3vw, 18px) "DM Sans", sans-serif; }
+
+/* ---------- Sosyal medya ---------- */
+.ft-social { display: flex; flex-direction: column; align-items: center; gap: 12px; padding-left: clamp(16px, 2vw, 32px); text-align: center; }
+.ft-social p { margin: 0; font: 600 clamp(18px, 1.6vw, 23px) "Playfair Display", Georgia, serif; color: #fbead4; }
+.ft-social a {
+  display: inline-flex; align-items: center; gap: 12px;
+  color: #e4c5a4;
+  font: 400 clamp(15px, 1.25vw, 17px) "DM Sans", sans-serif;
+  transition: transform .25s, color .25s;
+}
+.ft-social a:hover { transform: translateY(-2px); color: #fff0dc; }
+.ft-social svg {
+  width: clamp(30px, 2.6vw, 38px); height: clamp(30px, 2.6vw, 38px);
+  padding: 4px;
+  fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round;
+}
+
+/* ---------- Telif ---------- */
+.ft-copy {
+  margin: clamp(18px, 2vw, 28px) 0 0;
+  padding-top: clamp(14px, 1.4vw, 20px);
+  border-top: 1px solid rgba(228, 197, 164, .22);
+  text-align: center;
+  color: #d7b894;
+  font: 400 clamp(12px, 1vw, 14px) "DM Sans", sans-serif;
+}
+
+/* ---------- Tablet ---------- */
+@media (max-width: 900px) {
+  .ft-top { grid-template-columns: 1fr 1fr; row-gap: 22px; }
+  .ft-brand { grid-column: 1 / -1; padding-right: 0; }
+  .ft-contact { border-left: 0; padding-left: 0; }
+  .ft-social { padding-left: 0; }
+}
+
+/* ---------- Mobil ---------- */
+@media (max-width: 600px) {
+  .ft-top { display: flex; flex-direction: column; align-items: stretch; gap: 20px; }
+  .ft-brand { justify-content: center; }
+  .ft-contact {
+    align-items: flex-start;
+    padding: 18px 0;
+    border-left: 0; border-right: 0;
+    border-top: 1px solid rgba(228, 197, 164, .25);
+    border-bottom: 1px solid rgba(228, 197, 164, .25);
+    margin: 0 auto; width: 100%; padding-left: 14%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ft-social a { transition: none; }
+  .ft-social a:hover { transform: none; }
+}
