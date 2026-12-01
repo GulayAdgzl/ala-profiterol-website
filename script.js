@@ -25,27 +25,32 @@ if (menuToggle && nav) {
   });
 }
 
-// Aktif menü bağlantısı
-const sections = document.querySelectorAll("main section[id]");
-const navLinks = document.querySelectorAll('.main-nav a[href^="#"]');
+// Aktif menü bağlantısı (scroll tabanlı: footer dahil, sayfa sonunda İletişim yanar)
+const sections = [...document.querySelectorAll("main section[id], footer[id]")];
+const navLinks = [...document.querySelectorAll('.main-nav a[href^="#"]')];
 
-if ("IntersectionObserver" in window && sections.length && navLinks.length) {
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        navLinks.forEach((link) => {
-          link.classList.toggle(
-            "active",
-            link.getAttribute("href") === `#${entry.target.id}`
-          );
-        });
-      }
+if (sections.length && navLinks.length) {
+  const setActive = () => {
+    const probe = window.innerHeight * 0.4;              // ekranın %40'ındaki çizgi
+    let current = sections[0];
+
+    sections.forEach((s) => {
+      if (s.getBoundingClientRect().top <= probe) current = s;
     });
-  }, {
-    rootMargin: "-35% 0px -55% 0px"
-  });
 
-  sections.forEach((section) => observer.observe(section));
+    // Sayfanın en altındaysak son bölüm (footer / İletişim) aktif olsun
+    const atBottom =
+      window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+    if (atBottom) current = sections[sections.length - 1];
+
+    navLinks.forEach((link) => {
+      link.classList.toggle("active", link.getAttribute("href") === `#${current.id}`);
+    });
+  };
+
+  window.addEventListener("scroll", setActive, { passive: true });
+  window.addEventListener("resize", setActive);
+  setActive();
 }
 
 // Footer yılı
@@ -303,97 +308,3 @@ if (chocoDrip) {
   sheet.onerror = startStatic;
   sheet.src = FLOW.src;
 }
-
-
-
-document.addEventListener("DOMContentLoaded", () => {
-    const section = document.querySelector("#yorumlar");
-
-    if (!section) return;
-
-    const track = section.querySelector(".reviews-track");
-    const prev = section.querySelector(".reviews-prev");
-    const next = section.querySelector(".reviews-next");
-    const dotsContainer = section.querySelector(".reviews-dots");
-    const cards = [...section.querySelectorAll(".review-card")];
-
-    if (!track || !cards.length) return;
-
-    let currentIndex = 0;
-
-    cards.forEach((_, index) => {
-        const dot = document.createElement("button");
-        dot.className = "reviews-dot";
-        dot.setAttribute("aria-label", `${index + 1}. yoruma git`);
-
-        dot.addEventListener("click", () => {
-            currentIndex = index;
-            scrollToCard(index);
-        });
-
-        dotsContainer.appendChild(dot);
-    });
-
-    const dots = [...dotsContainer.children];
-
-    function scrollToCard(index) {
-        track.scrollTo({
-            left: cards[index].offsetLeft - cards[0].offsetLeft,
-            behavior: "smooth"
-        });
-
-        updateDots(index);
-    }
-
-    function updateDots(index) {
-        dots.forEach((dot, i) => {
-            dot.classList.toggle("active", i === index);
-        });
-    }
-
-    function getCardWidth() {
-        return cards[0].offsetWidth +
-            parseFloat(getComputedStyle(track).columnGap || 0);
-    }
-
-    function updateCurrentIndex() {
-        currentIndex = Math.round(
-            track.scrollLeft / getCardWidth()
-        );
-
-        currentIndex = Math.max(
-            0,
-            Math.min(currentIndex, cards.length - 1)
-        );
-
-        updateDots(currentIndex);
-    }
-
-    prev.addEventListener("click", () => {
-        currentIndex = Math.max(0, currentIndex - 1);
-        scrollToCard(currentIndex);
-    });
-
-    next.addEventListener("click", () => {
-        currentIndex = Math.min(cards.length - 1, currentIndex + 1);
-        scrollToCard(currentIndex);
-    });
-
-    track.addEventListener("scroll", updateCurrentIndex);
-
-    updateDots(0);
-});
-document.querySelectorAll('a[href="#iletisim"]').forEach(link => {
-  link.addEventListener("click", function (e) {
-    e.preventDefault();
-
-    const footer = document.getElementById("iletisim");
-
-    if (footer) {
-      footer.scrollIntoView({
-        behavior: "smooth",
-        block: "start"
-      });
-    }
-  });
-});
