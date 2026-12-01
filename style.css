@@ -5275,3 +5275,16 @@ footer#iletisim {
   .ft-social a { transition: none; }
   .ft-social a:hover { transform: none; }
 }
+/* Galeri: solda büyük kare + sağda 3 sütun (alt satırda geniş görsel) */
+#galeri .galeri-grid {
+  grid-template-columns: 1.5fr 1fr 1fr 1fr;
+}
+#galeri .galeri-genis { grid-column: span 2; }
+
+@media (max-width: 900px) {
+  #galeri .galeri-grid {
+    grid-template-columns: 1fr 1fr;
+    grid-auto-flow: dense;
+  }
+  #galeri .galeri-genis { grid-column: 1 / -1; }
+}
